@@ -1,0 +1,13 @@
+/vendor/bundle/
+/.devbox/
+Gemfile.lock
+.envrc
+
+# 章の生成物（画像）
+/output/
+*.png
+*.svg
+*.pdf
+
+# devbox init_hook が生成
+/.bundle/

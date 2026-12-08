@@ -1,0 +1,30 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.17.5/.schema/devbox.schema.json",
+  "packages": {
+    "ruby": "4",
+    "rustup": "latest",
+    "clang": "latest",
+    "pkg-config": "latest",
+    "openblasCompat": {
+      "version": "latest",
+      "outputs": ["out", "dev"]
+    },
+    "libclang": {
+      "version": "latest",
+      "outputs": ["out", "lib"]
+    },
+    "flang_21": "latest"
+  },
+  "env": {
+    "NIX_HARDENING_ENABLE": "",
+    "CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_LINKER": "gcc"
+  },
+  "shell": {
+    "init_hook": [
+      "rustup default stable",
+      "bundle config set --local path vendor/bundle",
+      "export LIBCLANG_PATH=\"$(cd \"$(dirname \"$(command -v clang)\")/../lib\" && pwd)\"",
+      "export PKG_CONFIG_PATH=\"$(cd \"$(dirname \"$(command -v clang)\")/../lib/pkgconfig\" && pwd)${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}\""
+    ]
+  }
+}
